@@ -3,7 +3,9 @@
 A website that looks at a photo of a leaf, names the disease, shows where it looked, and suggests what to do.
 It knows 15 conditions of bell pepper, potato and tomato leaves, learned from the PlantVillage dataset.
 
-## Run the website
+**Try it live: [open the website](https://plantdiseasedetector-brrvrfxfyznpafvpodbwcw.streamlit.app)**
+
+## Run the website on your computer
 
 ```bash
 pip install -r requirements.txt
