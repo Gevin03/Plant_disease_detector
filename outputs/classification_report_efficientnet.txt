@@ -1,0 +1,21 @@
+                                 precision    recall  f1-score   support
+
+   Bell Pepper - Bacterial Spot     1.0000    1.0000    1.0000       149
+          Bell Pepper - Healthy     1.0000    1.0000    1.0000       222
+          Potato - Early Blight     1.0000    1.0000    1.0000       150
+           Potato - Late Blight     1.0000    1.0000    1.0000       150
+               Potato - Healthy     1.0000    1.0000    1.0000        23
+        Tomato - Bacterial Spot     0.9969    0.9969    0.9969       319
+          Tomato - Early Blight     0.9867    0.9867    0.9867       150
+           Tomato - Late Blight     0.9930    0.9965    0.9948       286
+             Tomato - Leaf Mold     1.0000    1.0000    1.0000       143
+    Tomato - Septoria Leaf Spot     1.0000    1.0000    1.0000       266
+          Tomato - Spider Mites     0.9921    0.9960    0.9941       252
+           Tomato - Target Spot     0.9952    0.9810    0.9880       210
+Tomato - Yellow Leaf Curl Virus     1.0000    0.9979    0.9990       481
+          Tomato - Mosaic Virus     0.9655    1.0000    0.9825        56
+               Tomato - Healthy     1.0000    1.0000    1.0000       239
+
+                       accuracy                         0.9968      3096
+                      macro avg     0.9953    0.9970    0.9961      3096
+                   weighted avg     0.9968    0.9968    0.9968      3096

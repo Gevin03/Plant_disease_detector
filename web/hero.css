@@ -1,0 +1,122 @@
+/* The big animated panel at the top of the first page. */
+
+.hero {
+  --forest: #0f3a29;
+  --mist: #eaf3ea;
+  --lime: #c8f169;
+  --ease: cubic-bezier(0.2, 0.9, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(1.5rem, 4.5vw, 4rem);
+  border-radius: clamp(1.25rem, 2.4vw, 2.25rem);
+  background: var(--forest);
+  color: var(--mist);
+  font-family: var(--st-font);
+}
+
+.veins { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro, .scan, .numbers { position: relative; }
+
+/* The headline grows from thin to bold, one word at a time. */
+.headline {
+  margin: 0;
+  font-family: var(--st-heading-font);
+  font-size: clamp(2.5rem, 5.6vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.headline span {
+  display: inline-block;
+  font-weight: var(--weight);
+  animation: word 1.1s var(--ease) both;
+  animation-delay: calc(var(--i) * 80ms);
+}
+@keyframes word {
+  from { opacity: 0; transform: translateY(0.5em); font-weight: 200; }
+}
+
+.lead {
+  max-width: 34em;
+  margin: 1.5rem 0 2rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.5;
+  animation: rise 0.9s 0.6s var(--ease) both;
+}
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; animation: rise 0.9s 0.75s var(--ease) both; }
+button {
+  min-height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font: 600 1rem var(--st-font);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background 0.25s, color 0.25s;
+}
+button:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.buttons button { padding: 0.8rem 1.6rem; }
+.buttons button:hover { transform: translateY(-3px); }
+.primary { background: var(--lime); color: #10241a; }
+.primary:hover { background: #fff; }
+.quiet { border-color: rgb(234 243 234 / 0.45); background: transparent; color: var(--mist); }
+.quiet:hover { background: var(--mist); color: #10241a; }
+
+/* The leaf photo: a beam moves down and leaves the heatmap behind it. */
+.scan { margin: 0; animation: rise 1.1s 0.35s var(--ease) both; }
+.photo { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 1.5rem; background: #0a2a1d; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.heat { animation: reveal 6s ease-in-out infinite; }
+.beam {
+  position: absolute; left: 0; right: 0; height: 3px;
+  background: var(--lime);
+  box-shadow: 0 0 28px 8px rgb(200 241 105 / 0.55);
+  animation: beam 6s ease-in-out infinite;
+}
+@keyframes reveal {
+  0%, 12% { clip-path: inset(0 0 100% 0); opacity: 1; }
+  50%, 90% { clip-path: inset(0); opacity: 1; }
+  100% { clip-path: inset(0); opacity: 0; }
+}
+@keyframes beam {
+  0%, 12% { top: 0; opacity: 0; }
+  16%, 46% { opacity: 1; }
+  50%, 100% { top: 100%; opacity: 0; }
+}
+figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.5rem; }
+.found { font-weight: 600; animation: found 6s ease infinite; }
+@keyframes found {
+  0%, 46% { opacity: 0; transform: translateY(8px); }
+  54%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+#pause { padding: 0 1rem; background: transparent; color: var(--mist); font-size: 0.9rem; text-decoration: underline; }
+.paused .heat, .paused .beam, .paused .found { animation-play-state: paused; }
+
+.numbers {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+}
+.numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-top: 1rem; border-top: 1px solid rgb(234 243 234 / 0.25); }
+.numbers dd { margin: 0; font: 300 clamp(1.9rem, 3.4vw, 3.1rem) / 1.1 var(--st-heading-font); letter-spacing: -0.02em; }
+.numbers dt { font-size: 0.95rem; color: rgb(234 243 234 / 0.8); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* For people who switched off animations on their device. */
+@media (prefers-reduced-motion: reduce) {
+  *, .heat, .beam, .found { animation: none !important; transition: none !important; }
+  .heat { clip-path: inset(0 0 0 50%); }
+  .beam, #pause { display: none; }
+}

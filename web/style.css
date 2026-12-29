@@ -1,0 +1,39 @@
+/* Animations for the normal Streamlit parts. Colours and fonts are in .streamlit/config.toml.
+   Streamlit turns key="card_1" into the CSS class "st-key-card_1". */
+
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+
+.st-key-scanner { scroll-margin-top: 5rem; }
+
+/* Results come in one after the other. */
+.st-key-result_photo, .st-key-result_text, .st-key-result_action {
+  animation: rise 0.8s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.st-key-result_text { animation-delay: 0.15s; }
+.st-key-result_action { animation-delay: 0.3s; }
+
+.st-key-scanner, [class*="st-key-card_"] { background: #fff; }
+
+/* Cards lift a little under the mouse. */
+[class*="st-key-card_"] {
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1), box-shadow 0.35s;
+}
+[class*="st-key-card_"]:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px -18px rgb(15 58 41 / 0.45);
+}
+[class*="st-key-card_"] img { transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1); }
+[class*="st-key-card_"]:hover img { transform: scale(1.03); }
+
+/* Cards and sections appear while scrolling, in browsers that support it. */
+@supports (animation-timeline: view()) {
+  [class*="st-key-card_"], [class*="st-key-section_"] {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="st-key-"] { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+WORKDIR /app
+
+# The CPU version of PyTorch is much smaller, and fast enough for the app.
+COPY requirements.txt .
+RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu \
+ && pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+EXPOSE 8501
+CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.headless=true"]
